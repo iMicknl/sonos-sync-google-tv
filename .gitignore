@@ -1,0 +1,11 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+*.apk
+.DS_Store
+# The release signing key must never be published: it can't be replaced without breaking updates.
+*.jks
+*.keystore

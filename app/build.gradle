@@ -1,0 +1,58 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'io.github.imicknl.sonossync'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'io.github.imicknl.sonossync'
+        minSdk 26
+        // 30 = the TV's Android 11; keeps Settings.Global reads of Xiaomi's vendor keys allowed.
+        targetSdk 30
+        versionCode 3
+        versionName '1.0.0'
+    }
+
+    // Published APKs must keep one key, or users can't update without uninstalling (which drops the
+    // READ_LOGS grant). CI sets these from secrets; local builds fall back to the debug key.
+    def releaseKeystore = System.getenv('RELEASE_KEYSTORE')
+    signingConfigs {
+        if (releaseKeystore) {
+            release {
+                storeFile file(releaseKeystore)
+                storePassword System.getenv('RELEASE_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('RELEASE_KEY_ALIAS')
+                keyPassword System.getenv('RELEASE_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig releaseKeystore ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    lint {
+        // Play Store rule; irrelevant for a sideloaded app that targets the TV's own API level on purpose.
+        disable 'ExpiredTargetSdkVersion'
+        // No activity on purpose: the app is an accessibility service with nothing to launch.
+        disable 'MissingLeanbackLauncher'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}

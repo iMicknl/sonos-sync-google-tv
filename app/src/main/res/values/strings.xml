@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SonosSync</string>
+    <string name="service_label">SonosSync</string>
+    <string name="service_description">Sends the remote\'s volume buttons to a Sonos speaker on the optical input and opens its sound settings on the audio button.</string>
+</resources>
